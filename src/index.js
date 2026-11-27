@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { loadConfig } from './config.js';
 import { JsonStore } from './store.js';
+import { PostgresStore } from './pg-store.js';
 import { TelegramClient } from './telegram.js';
 import { createBotHandler } from './bot.js';
 
@@ -25,8 +26,13 @@ function startHealthServerIfNeeded() {
 
 async function main() {
   const config = loadConfig();
-  const store = new JsonStore(config.dataFile);
-  store.load();
+  const store = config.databaseUrl
+    ? new PostgresStore(config.databaseUrl, { seedFile: config.dataFile })
+    : new JsonStore(config.dataFile);
+  await store.load();
+  console.log(
+    `[${config.botName}] Storage: ${config.databaseUrl ? 'PostgreSQL (Neon)' : `Local JSON (${config.dataFile})`}`,
+  );
 
   const healthServer = startHealthServerIfNeeded();
   const api = new TelegramClient(config.botToken);
@@ -69,6 +75,10 @@ async function main() {
       console.error('Polling error:', err.message);
       await sleep(3000);
     }
+  }
+
+  if (typeof store.close === 'function') {
+    await store.close();
   }
 }
 

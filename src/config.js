@@ -37,5 +37,6 @@ export function loadConfig(envPath = path.resolve(process.cwd(), '.env')) {
     loadingEmojiFallback: (process.env.LOADING_EMOJI_FALLBACK || '⏳').trim(),
     pollTimeoutSec: Number.isFinite(pollTimeoutSec) && pollTimeoutSec > 0 ? Math.min(pollTimeoutSec, 50) : 30,
     dataFile: path.resolve(process.cwd(), process.env.DATA_FILE || 'data/store.json'),
+    databaseUrl: (process.env.DATABASE_URL || '').trim(),
   };
 }
