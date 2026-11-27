@@ -221,28 +221,28 @@ export function createBotHandler({ api, store, config, logger = console }) {
     const parsed = !isEdited ? parseCommand(message.text) : null;
     if (parsed?.command === 'start') {
       const welcomeHtml = [
-        '<tg-emoji emoji-id="5397679249937155116">👋</tg-emoji> Welcome to TRADORA <tg-emoji emoji-id="5852753450382659113">🔴</tg-emoji>LIVE HELPLINE!',
+        '<tg-emoji emoji-id="5397679249937155116">👋</tg-emoji> <b>Welcome to TRADORA <tg-emoji emoji-id="5852753450382659113">🔴</tg-emoji>LIVE HELPLINE!</b>',
         '',
-        '<tg-emoji emoji-id="5440411975509096877">💬</tg-emoji> Send us your message, question, or screenshot.',
-        '<tg-emoji emoji-id="6266794310671275367">💬</tg-emoji> Our support team will reply here shortly!',
+        '<tg-emoji emoji-id="5440411975509096877">💬</tg-emoji> Send us your <b>message, question, or screenshot</b>.',
+        '<tg-emoji emoji-id="6266794310671275367">💬</tg-emoji> Our support team will reply here <b>shortly</b>!',
         '',
-        '<tg-emoji emoji-id="5206607081334906820">✔️</tg-emoji><tg-emoji emoji-id="5337080053119336309">👍</tg-emoji> We\'re here to help!<tg-emoji emoji-id="5314504236132747481">⁉️</tg-emoji>',
+        '<tg-emoji emoji-id="5206607081334906820">✔️</tg-emoji><tg-emoji emoji-id="5337080053119336309">👍</tg-emoji> <b>We\'re here to help!</b><tg-emoji emoji-id="5314504236132747481">⁉️</tg-emoji>',
       ].join('\n');
 
       const welcomeFallback = [
-        '👋 Welcome to TRADORA 🔴LIVE HELPLINE!',
+        '👋 <b>Welcome to TRADORA 🔴LIVE HELPLINE!</b>',
         '',
-        '💬 Send us your message, question, or screenshot.',
-        '💬 Our support team will reply here shortly!',
+        '💬 Send us your <b>message, question, or screenshot</b>.',
+        '💬 Our support team will reply here <b>shortly</b>!',
         '',
-        '✔️👍 We\'re here to help!⁉️',
+        '✔️👍 <b>We\'re here to help!</b>⁉️',
       ].join('\n');
 
       try {
         await api.sendMessage(message.chat.id, welcomeHtml, { parse_mode: 'HTML' });
       } catch (err) {
         logger.warn(`Welcome custom emoji send failed, falling back to plain welcome: ${err.message}`);
-        await api.sendMessage(message.chat.id, welcomeFallback);
+        await api.sendMessage(message.chat.id, welcomeFallback, { parse_mode: 'HTML' });
       }
       store.markUserAck(from.id);
 
